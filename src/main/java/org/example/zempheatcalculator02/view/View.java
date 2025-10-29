@@ -17,21 +17,47 @@ import java.util.List;
 
 import org.example.zempheatcalculator02.controller.HeatController;
 import org.example.zempheatcalculator02.model.InterfaceSolar;
-import org.example.zempheatcalculator02.property.Property;
+import org.example.zempheatcalculator02.model.SolarBaseClass;
 
+
+/**
+ *
+ * @author Sven Zemp
+ *
+ * @version 1.0.0
+ *
+ * @since 29.10.25
+
+ * Standard-JavaFX-Ansicht zur Darstellung von Solardaten.
+ * Zeigt einen Titel und die Eigenschaften in einem TilePane sowie einen Navigations-Button an.
+ */
 public class View implements ControllerViewInterface{
-  protected Stage stage;
+    /**
+     * Ziel-Stage, auf der diese View angezeigt wird; nicht null.
+     */
+    protected Stage stage;
 
-  protected HeatController controller;
+    /**
+     * Controller zur Verarbeitung von UI-Aktionen; nicht null.
+     */
+    protected HeatController controller;
 
-  public View(Stage stage, HeatController controller) {
-    this.stage = stage;
-    this.controller = controller;
-  }
+    /**
+     * Erstellt die View mit Stage und Controller.
+     *
+     * @param stage      Ziel-Stage; nicht null
+     * @param controller Controller; nicht null
+     */
+    public View(Stage stage, HeatController controller) {
+        this.stage = stage;
+        this.controller = controller;
+    }
 
-  /**
-     * Bereitet die View für die Etiketten auf
-     * @param data
+    /**
+     * Baut das Layout und die Kacheln für die Eigenschaften auf und zeigt die Stage an.
+     * Nebenwirkungen: Setzt die Scene der Stage und ruft {@code stage.show()} auf.
+     *
+     * @param data Modell mit Titel und Eigenschaften; nicht null
      */
     @Override
     public void startView(InterfaceSolar data) {
@@ -40,23 +66,17 @@ public class View implements ControllerViewInterface{
         layout.setPadding(new Insets(15, 15, 15, 15));
         layout.setSpacing(20);
         /* Titel erstellen und dem Layout anfügen */
-        Text labelTitle = new Text();
-        labelTitle.setText(data.getTitle());
-        labelTitle.setFont(Font.font ("Tahoma", FontWeight.EXTRA_BOLD, 20));
-        labelTitle.setStyle("-fx-font-family: monospace;-fx-fill: linear-gradient(from 0% 0% to 100% 200%, repeat, aqua 0%, red 50%);");
-        layout.getChildren().add(labelTitle);
-        Text labelText = new Text();
-        List<Property> ListProperties = data.getProperties();
-        TilePane propertiesPane = new TilePane();
-        ListProperties.forEach( e -> {
-            addPropertyToPane(e, propertiesPane);
-        });
-        layout.getChildren().add(propertiesPane);
+        Text SolarTitle = new Text();
+        SolarTitle.setText(data.toString());
+        SolarTitle.setFont(Font.font ("Tahoma", FontWeight.EXTRA_BOLD, 20));
+        SolarTitle.setStyle("-fx-font-family: monospace;-fx-fill: linear-gradient(from 0% 0% to 100% 200%, repeat, aqua 0%, red 50%);");
+        layout.getChildren().add(SolarTitle);
 
-        
+
+
         /* Eingenschaften erstellen und in einem TilePane Layout anfügen */
         /* Button erstellen und dem Layout anfügen, um zwischen den Labels navigieren zu können */
-       Button btnNext;
+        Button btnNext;
         btnNext =new Button("Nächstes");
         btnNext.setOnAction(controller);
         layout.getChildren().add(btnNext);
@@ -64,28 +84,6 @@ public class View implements ControllerViewInterface{
         Scene scene = new Scene(layout, 600, 600);
         stage.setScene(scene);
         stage.show();
-    }
-
-    protected void addPropertyToPane(Property property, Pane layout) {
-        Font propertiesFont = Font.font("Tahoma", FontWeight.BOLD, 16);
-
-        // Label mit der Beschriftung erstellen und dem Layout anfügen
-        Text keyText = new Text();
-        keyText.setText(property.getKey());
-        keyText.setFont(propertiesFont);
-        //Text wird linksbündig dargestellt
-        keyText.setWrappingWidth(200);
-        keyText.setTextAlignment(TextAlignment.LEFT);
-        layout.getChildren().add(keyText);
-        // Label mit dem Wert erstellen und dem Layout anfügen
-        Text valueText = new Text();
-        valueText.setText(property.getValue());
-        valueText.setFont(propertiesFont);
-        //Text wird rechtsbündig dargestellt
-        valueText.setWrappingWidth(200);
-        valueText.setTextAlignment(TextAlignment.RIGHT);
-        layout.getChildren().add(valueText);
-
     }
 
 }

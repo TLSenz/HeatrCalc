@@ -32,8 +32,8 @@ public class AlternativeView implements ControllerViewInterface {
         layout.setSpacing(10);
 
         /* Titel erstellen und dem Layout anfügen */
-        Text labelText = getLabelNode(data.getTitle());
-        layout.getChildren().add(labelText);
+        Text SolarText = getLabelNode(data.getTitle());
+        layout.getChildren().add(SolarText);
 
         /* Eigenschaften untereinander in einer VBox darstellen und dem Layout anfügen */
         VBox propertiesLayout = new VBox();
@@ -55,11 +55,11 @@ public class AlternativeView implements ControllerViewInterface {
     }
 
     protected Text getLabelNode(String title){
-        Text labelText = new Text();
-        labelText.setText(title);
-        labelText.setFont(Font.font ("Arial", FontWeight.EXTRA_BOLD, 30));
-        labelText.setStyle("-fx-fill: linear-gradient(from 0% 0% to 100% 200%, repeat, darkblue 0%, black 50%);");
-        return labelText;
+        Text SolarText = new Text();
+        SolarText.setText(title);
+        SolarText.setFont(Font.font ("Arial", FontWeight.EXTRA_BOLD, 30));
+        SolarText.setStyle("-fx-fill: linear-gradient(from 0% 0% to 100% 200%, repeat, darkblue 0%, black 50%);");
+        return SolarText;
     }
 
     protected void addPropertyToPane(Property property, Pane propertiesLayout){

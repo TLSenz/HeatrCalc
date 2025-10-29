@@ -28,17 +28,18 @@ public class    HelloApplication extends Application {
         HeatController controller = new HeatController(models);
         AlternativeView alternativeView = new AlternativeView(stage, controller);
         View view = new View(stage, controller);
-        controller.setView(view);
+        AlternativeView alternativeView1 = new AlternativeView(stage, controller);
+        controller.setView(alternativeView1);
         controller.startView();
     }
 
     protected List<SolarBaseClass> createModels(){
         List<SolarBaseClass> labels = new ArrayList<>();
-        SolarBaseClass SolarSystem = new SolarSystemConfig(100,"Sandseife", 10, 2, 2, 10,10);
+        SolarBaseClass SolarSystem = new SolarSystemConfig(100,"Solar Haus Projekt Fam.Zürcher", 10, 2, 2, 10,10);
         labels.add(SolarSystem);
-        SolarSystem = new SolarSystemFix(100,"Rosenseife",3, 6, 2);
+        SolarSystem = new SolarSystemFix(100,"Solar Haus Projekt Bern",3, 6, 2);
         labels.add(SolarSystem);
-        SolarSystem = new SolarSystemHang(100,"Zitronenseife", 30, 4, 2, 8);
+        SolarSystem = new SolarSystemHang(100,"Solar Wallis", 30, 4, 2, 8);
         labels.add(SolarSystem);
         return labels;
     }
