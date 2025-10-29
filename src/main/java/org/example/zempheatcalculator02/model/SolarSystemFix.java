@@ -109,7 +109,7 @@ public class SolarSystemFix extends SolarBaseClass {
 
     @Override
     public String getTitle() {
-        return "";
+        return "Solar System Fix";
     }
 
     @Override

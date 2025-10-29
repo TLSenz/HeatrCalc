@@ -134,7 +134,7 @@ public class SolarSystemHang extends SolarBaseClass {
 
     @Override
     public String getTitle() {
-        return "";
+        return "Solar System Hang";
     }
 
     @Override

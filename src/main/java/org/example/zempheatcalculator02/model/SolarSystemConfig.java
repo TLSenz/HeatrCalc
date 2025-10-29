@@ -192,7 +192,7 @@ public class SolarSystemConfig extends SolarBaseClass {
 
     @Override
     public String getTitle() {
-        return "";
+        return "Solar System Config";
     }
 
     @Override
